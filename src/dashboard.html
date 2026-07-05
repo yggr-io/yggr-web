@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YGGR Dashboard — Control Panel</title>
+  <meta name="description" content="YGGR Compute customer dashboard — manage servers, billing, and monitoring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050d16;
+      --bg-card: #0b1a28;
+      --bg-sidebar: #081420;
+      --bg-hover: #112438;
+      --ink: #e2edf5;
+      --ink-soft: #8baabe;
+      --muted: #4d7a94;
+      --line: rgba(111, 214, 245, 0.1);
+      --line-strong: rgba(111, 214, 245, 0.2);
+      --blue: #13a8ff;
+      --blue-dark: #0d7cc0;
+      --green: #3ddc84;
+      --yellow: #f5b342;
+      --red: #e8524a;
+      --cyan: #39f1e3;
+      --ice: #78d9ff;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      display: flex;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--ice); }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.25rem 1.25rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .sidebar-logo-svg {
+      height: 24px;
+      width: auto;
+      display: block;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    .sidebar-brand-text {
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: auto;
+      padding: 0.15rem 0.5rem;
+      background: rgba(19,168,255,0.1);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .sidebar-nav {
+      padding: 0.75rem 0.75rem;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .sidebar-section {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      padding: 1rem 0.75rem 0.4rem;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: all 120ms;
+      margin-bottom: 0.1rem;
+    }
+    .sidebar-link:hover {
+      background: var(--bg-hover);
+      color: var(--ink);
+    }
+    .sidebar-link.active {
+      background: rgba(19,168,255,0.1);
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .sidebar-link svg {
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+    .sidebar-link.active svg {
+      opacity: 1;
+    }
+    .sidebar-link .badge {
+      margin-left: auto;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+    }
+    .sidebar-user {
+      padding: 0.75rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .sidebar-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .sidebar-user-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .sidebar-user-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sidebar-user-email {
+      font-size: 0.65rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      max-width: calc(100vw - 240px);
+    }
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .main-title h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .main-title p {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+    .main-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 120ms;
+    }
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--blue);
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+    }
+    .btn-sm {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.72rem;
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-top: 0.15rem;
+    }
+    .stat-value.green { color: var(--green); }
+    .stat-value.blue { color: var(--blue); }
+    .stat-sub {
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      margin-top: 0.1rem;
+    }
+    .stat-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 2px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+    .stat-bar-fill.green { background: var(--green); }
+    .stat-bar-fill.blue { background: var(--blue); }
+    .stat-bar-fill.yellow { background: var(--yellow); }
+
+    /* ── TWO-COLUMN LAYOUT ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-header h2 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .card-body {
+      padding: 1rem;
+    }
+
+    /* ── SERVER LIST ── */
+    .server-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .server-item:last-child { border-bottom: none; }
+    .server-status {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .server-status.on { background: var(--green); box-shadow: 0 0 6px rgba(61,220,132,0.4); }
+    .server-status.off { background: var(--muted); }
+    .server-status.warn { background: var(--yellow); }
+    .server-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .server-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .server-specs {
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+    }
+    .server-ip {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+    .server-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ── CHART ── */
+    .chart-container {
+      width: 100%;
+      padding: 0.5rem 0;
+    }
+    .chart-container svg {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── INVOICE TABLE ── */
+    .invoice-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.78rem;
+    }
+    .invoice-row:last-child { border-bottom: none; }
+    .invoice-date { color: var(--ink-soft); min-width: 4rem; }
+    .invoice-desc { flex: 1; color: var(--ink); font-weight: 500; }
+    .invoice-amount { font-weight: 700; color: var(--ink); }
+    .invoice-status {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .invoice-status.paid { background: rgba(61,220,132,0.15); color: var(--green); }
+    .invoice-status.pending { background: rgba(245,179,66,0.15); color: var(--yellow); }
+    .invoice-status.overdue { background: rgba(232,82,74,0.15); color: var(--red); }
+
+    /* ── NETWORK MAP ── */
+    .net-map {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 0;
+    }
+    .net-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-hover);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .net-node .label { font-size: 0.68rem; color: var(--ink-soft); }
+    .net-node .value { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .net-line {
+      width: 20px;
+      height: 1px;
+      border-top: 1px dashed var(--line-strong);
+    }
+    .net-ping {
+      font-size: 0.6rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      padding: 0 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      padding: 0.65rem 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      cursor: default;
+    }
+    .tab.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <svg class="sidebar-logo-svg" width="22" height="22" viewBox="0 0 115 118" fill="none">
+        <path d="M55.80 108.25 C55.96,111.96 56.52,115.00 57.05,115.00 C58.15,115.00 58.32,112.79 58.14,100.82 C58.07,96.04 58.41,91.09 58.90,89.82 C59.79,87.52 59.80,87.52 60.90,90.50 C61.51,92.15 62.63,94.62 63.37,96.00 C64.12,97.38 64.54,99.18 64.31,100.00 C64.02,101.03 64.23,100.96 64.97,99.78 C65.83,98.44 65.41,96.78 63.04,92.09 C60.81,87.66 60.19,85.32 60.64,83.06 C61.01,81.18 61.15,80.37 61.57,80.17 C61.89,80.02 62.37,80.20 63.22,80.53 C63.30,80.56 63.38,80.59 63.46,80.62 C65.58,81.44 69.30,88.76 68.72,90.98 C68.36,92.33 68.93,92.71 71.38,92.76 C74.19,92.80 74.28,92.72 72.25,91.94 C71.01,91.46 70.00,90.35 70.00,89.48 C70.00,88.61 69.31,86.57 68.47,84.95 C66.69,81.51 67.34,81.30 71.63,83.92 C73.67,85.16 75.11,85.49 75.75,84.85 C76.38,84.22 77.56,84.87 79.11,86.71 C81.07,89.03 82.03,89.42 84.50,88.93 L 87.50 88.32 L 84.50 87.53 C80.31,86.41 77.55,83.93 79.23,82.76 C80.01,82.22 79.21,82.13 77.18,82.53 C73.23,83.31 68.58,81.67 64.75,78.15 L 62.00 75.63 L 62.00 46.30 L 64.99 42.40 C66.64,40.26 72.04,33.78 76.99,28.01 C81.95,22.23 86.00,17.22 86.00,16.87 C86.00,16.51 83.52,17.23 80.48,18.47 C76.23,20.19 74.29,21.73 72.01,25.17 C70.39,27.62 66.34,32.42 63.01,35.83 L 56.96 42.03 L 53.88 38.51 C52.18,36.58 49.97,35.00 48.96,35.00 C47.94,35.00 46.84,34.56 46.51,34.01 C46.16,33.44 46.56,33.28 47.45,33.62 C50.13,34.65 49.18,33.03 43.07,26.16 C38.62,21.17 35.93,19.07 32.35,17.80 C29.72,16.86 27.48,16.19 27.36,16.30 C27.12,16.54 43.57,36.61 48.63,42.25 L 52.00 46.01 L 52.00 60.43 C52.00,74.40 51.92,74.94 49.47,77.86 C46.24,81.69 41.66,83.21 36.76,82.08 C34.57,81.57 33.24,81.58 33.57,82.11 C33.87,82.60 34.96,83.00 36.00,83.00 C37.04,83.00 38.15,83.43 38.47,83.95 C39.29,85.28 36.21,86.59 31.50,86.90 C29.30,87.05 27.12,87.53 26.66,87.97 C26.20,88.41 27.90,88.54 30.43,88.25 C34.62,87.78 34.98,87.91 34.36,89.62 C33.95,90.77 34.59,90.38 36.01,88.63 C38.28,85.83 44.70,82.37 45.73,83.40 C46.02,83.68 45.37,85.40 44.30,87.22 C42.38,90.48 42.28,93.00 44.08,93.00 C44.59,93.00 45.00,91.95 45.00,90.67 C45.00,88.69 50.45,79.00 51.57,79.00 C51.77,79.00 52.33,80.46 52.79,82.25 C53.46,84.79 53.14,86.66 51.32,90.78 C48.94,96.20 48.35,100.48 49.86,101.41 C50.33,101.70 50.50,100.85 50.25,99.51 C49.99,98.15 50.79,95.01 52.07,92.36 C54.00,88.38 54.47,87.94 55.10,89.57 C55.52,90.63 55.89,93.38 55.93,95.68 C56.00,99.66 55.62,100.36 51.53,103.79 C50.69,104.50 50.00,105.49 50.00,105.99 C50.00,106.50 51.24,105.69 52.75,104.20 L 55.50 101.50 Z" fill="currentColor"/>
+      </svg>
+      <span class="sidebar-brand-text">YGGR</span>
+      <span class="sidebar-brand-plan">yggr‑4</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Main</div>
+      <a href="#" class="sidebar-link active">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="9" y="1" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="1" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="9" y="9" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        Overview
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        Servers
+        <span class="badge">2</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><path d="M8 3V1m0 14v-2M3 8H1m14 0h-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Network
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5 8v2m6-2v2M3 10h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Storage
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 6v4M6 8h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Deploy
+      </a>
+
+      <div class="sidebar-section">Operations</div>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 12l4-6 3 4 5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="5" r="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        Monitoring
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 10c0-3 2-6 8-6M4 6c0-3 2-6 8-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/><rect x="3" y="10" width="10" height="4" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        Backups
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5 8h6M8 5v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Tickets
+        <span class="badge">1</span>
+      </a>
+
+      <div class="sidebar-section">Billing</div>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Invoices
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="5" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5 5V3h6v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="8" cy="9" r="1" fill="currentColor"/></svg>
+        Payment Methods
+      </a>
+      <a href="#" class="sidebar-link">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+        Usage &amp; Costs
+      </a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">JD</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name">Jonas Dahl</div>
+        <div class="sidebar-user-email">jonas@example.com</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 10l4-4-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="main">
+    <div class="main-header">
+      <div class="main-title">
+        <h1>Overview</h1>
+        <p>Welcome back, Jonas. Your infrastructure is running smoothly.</p>
+      </div>
+      <div class="main-actions">
+        <button class="btn btn-sm">⚙ Settings</button>
+        <button class="btn btn-primary btn-sm">+ Deploy Server</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Active Servers</div>
+        <div class="stat-value blue">2</div>
+        <div class="stat-sub">Both online · 0 pending</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">CPU Usage (avg)</div>
+        <div class="stat-value green">23%</div>
+        <div class="stat-bar"><div class="stat-bar-fill green" style="width:23%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Memory (avg)</div>
+        <div class="stat-value">45%</div>
+        <div class="stat-bar"><div class="stat-bar-fill blue" style="width:45%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Current Invoice</div>
+        <div class="stat-value">NOK 39.00</div>
+        <div class="stat-sub">yggr‑4 · Due Jul 15</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Server List -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Your Servers</h2>
+          <button class="btn btn-sm">Manage →</button>
+        </div>
+        <div class="card-body">
+          <div class="server-item">
+            <span class="server-status on"></span>
+            <div class="server-info">
+              <div class="server-name">alpha‑yggr4</div>
+              <div class="server-specs">yggr‑4 · 4 vCPU · 8 GB · 160 GB NVMe</div>
+              <div class="server-ip">185.212.45.102</div>
+            </div>
+            <div class="server-price">NOK 39/mo</div>
+          </div>
+          <div class="server-item">
+            <span class="server-status on"></span>
+            <div class="server-info">
+              <div class="server-name">beta‑yggr2</div>
+              <div class="server-specs">yggr‑2 · 2 vCPU · 4 GB · 80 GB NVMe</div>
+              <div class="server-ip">185.212.45.89</div>
+            </div>
+            <div class="server-price">NOK 19/mo</div>
+          </div>
+          <div class="server-item">
+            <span class="server-status off"></span>
+            <div class="server-info">
+              <div class="server-name">dev‑sandbox</div>
+              <div class="server-specs">yggr‑2 · 2 vCPU · 4 GB · 80 GB NVMe</div>
+              <div class="server-ip">— (stopped)</div>
+            </div>
+            <div class="server-price">NOK 19/mo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Resource Usage — 30 days</h2>
+          <span style="font-size:0.68rem;color:var(--muted)">CPU · Memory · Network</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-container">
+            <svg viewBox="0 0 600 140">
+              <defs>
+                <linearGradient id="cpuGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3ddc84" stop-opacity="0.2"/>
+                  <stop offset="100%" stop-color="#3ddc84" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="memGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#13a8ff" stop-opacity="0.2"/>
+                  <stop offset="100%" stop-color="#13a8ff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Grid lines -->
+              <line x1="0" y1="105" x2="600" y2="105" stroke="rgba(111,214,245,0.06)" stroke-width="1"/>
+              <line x1="0" y1="70" x2="600" y2="70" stroke="rgba(111,214,245,0.06)" stroke-width="1"/>
+              <line x1="0" y1="35" x2="600" y2="35" stroke="rgba(111,214,245,0.06)" stroke-width="1"/>
+              <!-- Memory area -->
+              <polyline points="0,90 40,82 80,86 120,60 160,68 200,50 240,56 280,40 320,48 360,32 400,42 440,28 480,36 520,25 560,32 600,26" fill="url(#memGrad)" stroke="none"/>
+              <polyline points="0,90 40,82 80,86 120,60 160,68 200,50 240,56 280,40 320,48 360,32 400,42 440,28 480,36 520,25 560,32 600,26" fill="none" stroke="#13a8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+              <!-- CPU area -->
+              <polyline points="0,115 40,110 80,112 120,90 160,96 200,78 240,84 280,70 320,76 360,62 400,70 440,55 480,64 520,52 560,60 600,55" fill="url(#cpuGrad)" stroke="none"/>
+              <polyline points="0,115 40,110 80,112 120,90 160,96 200,78 240,84 280,70 320,76 360,62 400,70 440,55 480,64 520,52 560,60 600,55" fill="none" stroke="#3ddc84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+              <!-- Legend inline -->
+              <circle cx="10" cy="8" r="3" fill="#3ddc84"/><text x="18" y="12" font-size="8" fill="#8baabe">CPU</text>
+              <circle cx="60" cy="8" r="3" fill="#13a8ff"/><text x="68" y="12" font-size="8" fill="#8baabe">Memory</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Invoices -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Invoices</h2>
+          <button class="btn btn-sm">View all →</button>
+        </div>
+        <div class="card-body">
+          <div class="invoice-row">
+            <span class="invoice-date">Jul 01</span>
+            <span class="invoice-desc">yggr‑4 · alpha‑yggr4</span>
+            <span class="invoice-amount">NOK 39.00</span>
+            <span class="invoice-status pending">Pending</span>
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-date">Jun 01</span>
+            <span class="invoice-desc">yggr‑4 + yggr‑2 × 2</span>
+            <span class="invoice-amount">NOK 77.00</span>
+            <span class="invoice-status paid">Paid</span>
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-date">May 15</span>
+            <span class="invoice-desc">yggr‑4 add‑on storage</span>
+            <span class="invoice-amount">NOK 12.00</span>
+            <span class="invoice-status paid">Paid</span>
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-date">May 01</span>
+            <span class="invoice-desc">yggr‑4 + yggr‑2</span>
+            <span class="invoice-amount">NOK 58.00</span>
+            <span class="invoice-status paid">Paid</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Network Map -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Network Status</h2>
+          <span style="font-size:0.68rem;color:var(--ink-soft)">All systems operational</span>
+        </div>
+        <div class="card-body">
+          <div class="net-map">
+            <div class="net-node">
+              <span class="label">Your Servers</span>
+              <span class="value">2 online</span>
+            </div>
+            <span class="net-line"></span>
+            <span class="net-ping">&lt;0.5ms</span>
+            <span class="net-line"></span>
+            <div class="net-node">
+              <span class="label">Oslo DC</span>
+              <span class="value">yg‑osl‑01</span>
+            </div>
+            <span class="net-line"></span>
+            <span class="net-ping">8ms</span>
+            <span class="net-line"></span>
+            <div class="net-node">
+              <span class="label">DE Frankfurt</span>
+              <span class="value">Peering</span>
+            </div>
+            <span class="net-line"></span>
+            <span class="net-ping">18ms</span>
+            <span class="net-line"></span>
+            <div class="net-node">
+              <span class="label">Global</span>
+              <span class="value">Internet</span>
+            </div>
+          </div>
+          <div style="margin-top:0.75rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:0.72rem;color:var(--ink-soft)">
+            <span>⬆ Uplink: 10 Gbps</span>
+            <span>⬇ Current: 342 Mbps</span>
+            <span>📊 Monthly traffic: 2.45 TB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Quick Actions</h2>
+      </div>
+      <div class="card-body" style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm">+ Deploy new server</button>
+        <button class="btn btn-sm">💾 Create snapshot</button>
+        <button class="btn btn-sm">🔄 Reboot server</button>
+        <button class="btn btn-sm">📈 View metrics</button>
+        <button class="btn btn-sm">💬 Open ticket</button>
+        <button class="btn btn-sm">📄 Download invoice</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
