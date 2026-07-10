@@ -10,29 +10,43 @@ const updateHeader = () => {
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
-// ── Smooth scroll for anchor links ────────────
+// ── Smooth scroll for anchor links (skip bare "#" placeholders) ──
 document.querySelectorAll('a[href^="#"]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (href.length <= 1) return;
   link.addEventListener('click', (event) => {
-    const target = document.querySelector(link.getAttribute('href'));
+    const target = document.querySelector(href);
     if (!target) return;
     event.preventDefault();
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
 
-// ── Fade-in sections on scroll ───────────────
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.15 });
+// ── Theme toggle (dark / light, persisted) ───
+const THEME_KEY = 'yggr-theme';
+const root = document.documentElement;
+const themeToggle = document.querySelector('[data-theme-toggle]');
 
-document.querySelectorAll('.section').forEach(section => {
-  section.style.opacity = '0';
-  section.style.transform = 'translateY(24px)';
-  section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-  observer.observe(section);
-});
+try {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+} catch (e) {}
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+}
+
+// ── Pricing plan selection ───────────────────
+const plansContainer = document.querySelector('[data-plans]');
+if (plansContainer) {
+  plansContainer.querySelectorAll('.plan-card[data-plan]').forEach(card => {
+    card.addEventListener('click', () => {
+      plansContainer.querySelectorAll('.plan-card[data-plan]').forEach(c => c.classList.remove('is-selected'));
+      card.classList.add('is-selected');
+    });
+  });
+}
