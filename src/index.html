@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body id="top">
 
@@ -49,8 +49,22 @@
       </button>
       <button class="btn-secondary" disabled title="Coming soon">Log in</button>
       <a href="#pricing" class="btn-primary">Deploy Now <span>→</span></a>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+
+  <!-- ═══ MOBILE MENU ═══ -->
+  <nav class="mobile-menu" data-mobile-menu>
+    <a href="#infrastructure">Infrastructure</a>
+    <a href="#pricing">Products</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#agents">About</a>
+    <a href="dashboard.html" target="_blank" class="dashboard-link"><span class="dot-live"></span>Dashboard</a>
+    <button class="btn-secondary" disabled title="Coming soon">Log in</button>
+    <a href="#pricing" class="btn-primary mobile-deploy">Deploy Now <span>→</span></a>
+  </nav>
 
   <!-- ═══ HERO ═══ -->
   <section class="hero">
@@ -63,7 +77,7 @@
 
         <h1 class="serif">Cloud Infrastructure<br><span class="accent">Rooted in the North</span></h1>
 
-        <p class="lede">High-performance virtual servers for the age of agentic AI — from hobby VPS to dedicated production cores and turnkey agent runtimes. Built in Oslo. Powered by Norse resilience.</p>
+        <p class="lede">High-performance virtual servers for the age of agentic AI, from hobby VPS to dedicated production cores and turnkey agent runtimes. Built in Oslo. Powered by Norse resilience.</p>
 
         <div class="hero-ctas">
           <a href="#pricing" class="btn-primary btn-lg">Deploy Now <span>→</span></a>
@@ -81,11 +95,6 @@
           <div class="value">SLA Guaranteed</div>
         </div>
       </div>
-    </div>
-
-    <div class="scroll-cue">
-      <span class="serif">Scroll</span>
-      <div class="line"></div>
     </div>
   </section>
 
@@ -182,7 +191,7 @@
       <div>
         <div class="agent-pill"><span class="pulse-dot"></span><span>New · Asgard Agent Runtime</span></div>
         <h2 class="serif">Turnkey Compute<br>for AI Agents</h2>
-        <p>Built for the customer class that emerged with agentic coding tools. Deploy Claude, GPT-4o, or custom agents with one command — pre-configured environments, auto-scaling, and cost management baked in. No DevOps required.</p>
+        <p>Built for the customer class that emerged with agentic coding tools. Deploy Claude, GPT-4o, or custom agents with one command. Pre-configured environments, auto-scaling, and cost management baked in. No DevOps required.</p>
 
         <div class="agent-features">
           <div class="agent-feature">
@@ -192,7 +201,7 @@
             <div><div class="title">Auto-scaling from zero</div><div class="desc">Handle millions of agent calls without pre-provisioning</div></div>
           </div>
           <div class="agent-feature">
-            <div><div class="title">GDPR-native, Oslo jurisdiction</div><div class="desc">Your data stays in Europe — full regulatory compliance built in</div></div>
+            <div><div class="title">GDPR-native, Oslo jurisdiction</div><div class="desc">Your data stays in Europe, full regulatory compliance built in</div></div>
           </div>
           <div class="agent-feature">
             <div><div class="title">No Kubernetes required</div><div class="desc">Designed for founders, builders, and non-DevOps teams</div></div>
@@ -293,6 +302,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

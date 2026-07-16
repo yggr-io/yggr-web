@@ -40,6 +40,20 @@ if (themeToggle) {
   });
 }
 
+// ── Mobile menu toggle ───────────────────────
+const navToggle = document.querySelector('[data-nav-toggle]');
+const mobileMenu = document.querySelector('[data-mobile-menu]');
+if (navToggle && mobileMenu) {
+  const setMenu = (open) => {
+    navToggle.classList.toggle('is-open', open);
+    mobileMenu.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  navToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('is-open')));
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+}
+
 // ── Pricing plan selection ───────────────────
 const plansContainer = document.querySelector('[data-plans]');
 if (plansContainer) {
