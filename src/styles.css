@@ -264,7 +264,7 @@ a { color: inherit; text-decoration: none; }
 .plan-cta {
   background: var(--btn-primary-bg); border: none; color: var(--btn-primary-text); padding: 12px 20px;
   border-radius: 2px; font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer;
-  width: 100%; letter-spacing: .03em;
+  width: 100%; letter-spacing: .03em; display: block; text-align: center;
 }
 .plan-card.enterprise { background: var(--bg-card-enterprise); }
 .plan-card.enterprise .plan-specs .row span { color: var(--text-faint); font-size: 13px; }

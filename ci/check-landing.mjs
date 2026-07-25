@@ -10,7 +10,8 @@ const pages = ["index.html", "dashboard.html"];
 
 // CTAs that must exist for the landing to be usable at all.
 const requiredMarkers = [
-  { file: "index.html", needle: 'href="#pricing"', label: "primary CTA (Get started → #pricing)" },
+  { file: "index.html", needle: 'href="https://app.yggr.io/deploy"', label: "primary CTA (Deploy → production portal)" },
+  { file: "index.html", needle: 'href="https://app.yggr.io/dashboard"', label: "dashboard link (production portal)" },
   { file: "index.html", needle: "mailto:hello@yggr.io", label: "sales CTA (mailto)" },
 ];
 
