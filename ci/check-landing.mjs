@@ -12,6 +12,9 @@ const pages = ["index.html", "dashboard.html"];
 const requiredMarkers = [
   { file: "index.html", needle: 'href="https://app.yggr.io/deploy"', label: "primary CTA (Deploy → production portal)" },
   { file: "index.html", needle: 'href="https://app.yggr.io/dashboard"', label: "dashboard link (production portal)" },
+  { file: "index.html", needle: '<span class="amount serif">49</span>', label: "YGGR-2 production price (49 NOK)" },
+  { file: "index.html", needle: '<span class="amount serif">89</span>', label: "YGGR-4 production price (89 NOK)" },
+  { file: "index.html", needle: 'aria-disabled="true">Coming soon</span>', label: "future-plan CTA (Coming soon)" },
   { file: "index.html", needle: "mailto:hello@yggr.io", label: "sales CTA (mailto)" },
 ];
 
@@ -42,6 +45,29 @@ for (const { file, needle, label } of requiredMarkers) {
   } else {
     console.log(`ok   ${file}: ${label} present`);
   }
+}
+
+const indexHtml = readFileSync(join(srcDir, "index.html"), "utf8");
+const yggr2Start = indexHtml.indexOf('data-plan="yggr-2"');
+const yggr4Start = indexHtml.indexOf('data-plan="yggr-4"');
+const yggr8Start = indexHtml.indexOf('data-plan="yggr-8"');
+const enterpriseStart = indexHtml.indexOf('<div class="plan-card enterprise">');
+const planSections = {
+  "YGGR-2": indexHtml.slice(yggr2Start, yggr4Start),
+  "YGGR-4": indexHtml.slice(yggr4Start, yggr8Start),
+  "YGGR-8": indexHtml.slice(yggr8Start, enterpriseStart),
+};
+
+for (const name of ["YGGR-2", "YGGR-4"]) {
+  if (!planSections[name].includes('href="https://app.yggr.io/deploy"')) {
+    fail(`index.html: ${name} must link to the production deploy page`);
+  }
+}
+if (
+  !planSections["YGGR-8"].includes('aria-disabled="true">Coming soon</span>') ||
+  planSections["YGGR-8"].includes('href="https://app.yggr.io/deploy"')
+) {
+  fail("index.html: YGGR-8 must be a non-clickable future plan");
 }
 
 console.log(`\n${failures === 0 ? "PASS" : "FAILED"} — ${failures} problem(s)`);

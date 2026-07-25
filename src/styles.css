@@ -266,6 +266,10 @@ a { color: inherit; text-decoration: none; }
   border-radius: 2px; font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer;
   width: 100%; letter-spacing: .03em; display: block; text-align: center;
 }
+.plan-cta.is-disabled {
+  background: var(--bg-card-enterprise); border: 1px solid var(--border-medium); color: var(--text-muted);
+  cursor: default;
+}
 .plan-card.enterprise { background: var(--bg-card-enterprise); }
 .plan-card.enterprise .plan-specs .row span { color: var(--text-faint); font-size: 13px; }
 .plan-card.enterprise p { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px; }
