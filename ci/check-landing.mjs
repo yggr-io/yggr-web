@@ -12,6 +12,7 @@ const pages = ["index.html", "dashboard.html"];
 const requiredMarkers = [
   { file: "index.html", needle: 'href="https://app.yggr.io/deploy"', label: "primary CTA (Deploy → production portal)" },
   { file: "index.html", needle: 'href="https://app.yggr.io/dashboard"', label: "dashboard link (production portal)" },
+  { file: "index.html", needle: 'href="https://app.yggr.io/auth?next=%2Fdashboard" class="btn-secondary">Log in</a>', label: "Log in → portal sign-in, lands on dashboard" },
   { file: "index.html", needle: '<span class="amount serif">49</span>', label: "YGGR-2 production price (49 NOK)" },
   { file: "index.html", needle: '<span class="amount serif">89</span>', label: "YGGR-4 production price (89 NOK)" },
   { file: "index.html", needle: 'aria-disabled="true">Coming soon</span>', label: "future-plan CTA (Coming soon)" },
