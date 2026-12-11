@@ -1,0 +1,32 @@
+# robots.txt for yggr.io
+# Every crawler may read the whole public site, AI assistants included.
+# The groups below make that explicit for AI crawlers that look for their own name.
+
+User-agent: *
+Allow: /
+
+# OpenAI (ChatGPT search and training)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+# Anthropic (Claude)
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Google Gemini and Apple Intelligence
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl (feeds many AI models)
+User-agent: CCBot
+Allow: /
