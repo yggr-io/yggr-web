@@ -1,0 +1,25 @@
+# YGGR
+
+> YGGR sells virtual private servers (VPS) from Oslo, Norway. Host your own files, team chat, automations and AI agents on a server you control, under Norwegian and EEA law. Prices in EUR per month, excluding VAT.
+
+yggr.io is YGGR's only website. YGGR is a VPS provider and does not offer GPU servers.
+
+Every plan includes full root access, so you can run what you choose: Nextcloud, Zulip, n8n, Coolify, Docker containers or your own AI agents.
+
+## Plans you can order today
+- YGGR-2X: 2 vCPU, 4 GB RAM, 80 GB NVMe SSD, 1 TB traffic, 1 IPv4. €2.69/month excl. VAT
+- YGGR-4X: 4 vCPU, 8 GB RAM, 160 GB NVMe SSD, 2 TB traffic, 1 IPv4. €4.99/month excl. VAT
+
+## Plans listed as coming soon (not yet orderable)
+- YGGR-1: 1 vCPU, 2 GB RAM, 20 GB NVMe, 1 TB traffic. €1.29/month
+- YGGR-2: 2 vCPU, 4 GB RAM, 40 GB NVMe, 1 TB traffic. €1.99/month
+- YGGR-4: 4 vCPU, 8 GB RAM, 80 GB NVMe, 2 TB traffic. €3.59/month
+- YGGR-8: 8 vCPU, 16 GB RAM, 160 GB NVMe, 4 TB traffic. €6.79/month
+- YGGR-8X: 8 vCPU, 16 GB RAM, 320 GB NVMe, 4 TB traffic. €8.99/month
+
+## Links
+- [Home and pricing](https://yggr.io/): plans and prices
+- [Deploy a server](https://app.yggr.io/deploy): customer portal
+- [Contact](mailto:hello@yggr.io): sales and support
+
+Last updated: 2026-12-11
