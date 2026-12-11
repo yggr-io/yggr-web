@@ -30,3 +30,5 @@ Allow: /
 # Common Crawl (feeds many AI models)
 User-agent: CCBot
 Allow: /
+
+Sitemap: https://yggr.io/sitemap.xml
