@@ -1,0 +1,24 @@
+# YGGR
+
+> Attractively priced VPS and dedicated servers for agent-centric programmers, traders and SMBs. Company in Oslo, servers hosted in Norway. Est. 2026.
+
+All plans include full root access. IPv4 is available as a paid add-on on all packages. Dedicated servers, GPU servers and a wide range of pre-configured environments are coming soon.
+
+Prices are in EUR per month, excluding VAT.
+
+## Plans available now
+- YGGR-2X: 2 vCPU, 4 GB RAM, 80 GB SSD. €2.69/month
+- YGGR-4X: 4 vCPU, 8 GB RAM, 160 GB SSD. €4.99/month
+
+## Plans coming soon
+- YGGR-1: 1 vCPU, 2 GB RAM, 20 GB SSD. €1.29/month
+- YGGR-2: 2 vCPU, 4 GB RAM, 40 GB SSD. €1.99/month
+- YGGR-4: 4 vCPU, 8 GB RAM, 80 GB SSD. €3.59/month
+- YGGR-8: 8 vCPU, 16 GB RAM, 160 GB SSD. €6.79/month
+- YGGR-8X: 8 vCPU, 16 GB RAM, 320 GB SSD. €8.99/month
+
+## Links
+- [Home and pricing](https://yggr.io/): plans and prices
+- [Deploy a server](https://app.yggr.io/deploy): customer portal
+
+Last updated: 2026-12-15
