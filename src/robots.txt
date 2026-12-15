@@ -1,0 +1,7 @@
+# robots.txt for yggr.io
+# Every crawler, search engines and AI assistants included, may read the whole public site.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://yggr.io/sitemap.xml
