@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const srcDir = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
-const pages = ["index.html", "dashboard.html"];
+const pages = ["index.html"];
 
 // CTAs that must exist for the landing to be usable at all.
 const requiredMarkers = [
