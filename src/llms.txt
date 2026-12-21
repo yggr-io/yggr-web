@@ -1,0 +1,43 @@
+# YGGR
+
+> Attractively priced VPS for agent-centric programmers, traders and SMBs. Company in Oslo, servers hosted in Norway. Est. 2026.
+
+All plans include full root access and SSD storage. Log in with your SSH keys, or copy one prompt into Claude Code, Codex, Cursor or another AI tool that can run commands, and it connects over SSH and sets the server up for you.
+
+IPv4 is not included; it will be available as a paid add-on. Dedicated servers, GPU servers, backups and a wide range of pre-configured environments are coming soon.
+
+Prices are in EUR per month, excluding VAT.
+
+## Plans available now
+- YGGR-2X: 2 vCPU, 4 GB RAM, 80 GB SSD. €2.69/month
+- YGGR-4X: 4 vCPU, 8 GB RAM, 160 GB SSD. €4.99/month
+
+## Plans coming soon
+- YGGR-1: 1 vCPU, 2 GB RAM, 20 GB SSD. €1.29/month
+- YGGR-2: 2 vCPU, 4 GB RAM, 40 GB SSD. €1.99/month
+- YGGR-4: 4 vCPU, 8 GB RAM, 80 GB SSD. €3.59/month
+- YGGR-8: 8 vCPU, 16 GB RAM, 160 GB SSD. €6.79/month
+- YGGR-8X: 8 vCPU, 16 GB RAM, 320 GB SSD. €8.99/month
+
+## Price comparison, 4 GB of memory (16 December 2026)
+The cheapest 4 GB server on each host's own website, per month, excluding VAT:
+- YGGR YGGR-2X: €2.69 (IPv4 not included)
+- OVHcloud VPS-1: €3.81
+- Hetzner CX23: €5.99 (IPv4 included)
+- IONOS VPS M+: €10.08 (IPv4 included, plus a €10 setup fee)
+
+## Guides
+
+- [Let Claude Code set up your server on YGGR](https://yggr.io/guides/claude-code-setup/): one prompt sets up the server over SSH; then run Claude Code on the server itself
+- [How much memory does your agent need?](https://yggr.io/guides/how-much-memory/): 4 GB or 8 GB for OpenClaw, n8n, Claude Code, Supabase, Coolify and Nextcloud
+- [What a 4 GB server costs in Europe, December 2026](https://yggr.io/guides/vps-prices-europe/): six providers, prices excl. VAT, with IPv4 and setup fees
+- [Replace Slack with Zulip on your own server](https://yggr.io/guides/zulip/): install, email, backups and the mobile apps
+- [Your own VPN on a server in Norway](https://yggr.io/guides/wireguard-vpn/): WireGuard in about 15 minutes
+
+## Links
+- [Home](https://yggr.io/): what YGGR is, who it's for and the apps you can run
+- [VPS pricing](https://yggr.io/pricing/): all sizes and prices, which plan fits what, and a comparison with OVHcloud, Hetzner and IONOS
+- [Questions and answers](https://yggr.io/#faq)
+- [Deploy a server](https://app.yggr.io/deploy): customer portal
+
+Last updated: 2026-12-21

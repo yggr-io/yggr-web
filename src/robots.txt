@@ -1,5 +1,15 @@
 # robots.txt for yggr.io
+#
 # Every crawler, search engines and AI assistants included, may read the whole public site.
+# One "User-agent: *" group on purpose: per-crawler groups (Googlebot, GPTBot, ClaudeBot,
+# PerplexityBot ...) would only repeat what this group already allows, and a crawler that
+# finds a group with its own name ignores the "*" group, so they are easy to get wrong.
+#
+# Pages we don't want in search results get <meta name="robots" content="noindex"> instead of a
+# Disallow line here: Disallow only stops crawling, so a blocked URL can still be listed if
+# something links to it, while noindex removes it (and needs crawling allowed to be seen).
+# That is why 404.html and dashboard.html carry noindex.
+# The guides' Markdown sources and the build tools are not deployed, so nothing needs a Disallow.
 
 User-agent: *
 Allow: /
