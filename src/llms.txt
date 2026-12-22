@@ -39,5 +39,6 @@ The cheapest 4 GB server on each host's own website, per month, excluding VAT:
 - [VPS pricing](https://yggr.io/pricing/): all sizes and prices, which plan fits what, and a comparison with OVHcloud, Hetzner and IONOS
 - [Questions and answers](https://yggr.io/#faq)
 - [Deploy a server](https://app.yggr.io/deploy): customer portal
+- [Status](https://status.yggr.io/): uptime of the website, the customer portal and the API
 
 Last updated: 2026-12-21
