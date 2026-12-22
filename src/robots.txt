@@ -8,7 +8,7 @@
 # Pages we don't want in search results get <meta name="robots" content="noindex"> instead of a
 # Disallow line here: Disallow only stops crawling, so a blocked URL can still be listed if
 # something links to it, while noindex removes it (and needs crawling allowed to be seen).
-# That is why 404.html and dashboard.html carry noindex.
+# That is why 404.html carries noindex.
 # The guides' Markdown sources and the build tools are not deployed, so nothing needs a Disallow.
 
 User-agent: *

@@ -6,7 +6,7 @@ Plain static files, no build step. GitHub Pages serves `src/` on every push to `
 
 | Path | What |
 |---|---|
-| `src/` | The site: `index.html`, `dashboard.html`, `styles.css`, `script.js`, `uploads/` |
+| `src/` | The site: `index.html`, `styles.css`, `script.js`, `uploads/` |
 | `ci/check-landing.mjs` | CI gate: dead in-page anchors and the CTAs that must exist |
 | `.github/workflows/deploy.yml` | Deploys `src/` to GitHub Pages, then posts to Zulip `#dev > deploys` |
 | `scripts/zulip-notify-deploy.sh` | The Zulip deploy notice (reads the `ZULIP_*` repo secrets) |
